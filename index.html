@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nick Soter — AI product builder</title>
+<meta name="description" content="Nick Soter builds AI products end to end, including Purus, a private content-safety browser for iOS and Android with its own on-device image model.">
+<meta property="og:title" content="Nick Soter — AI product builder">
+<meta property="og:description" content="Founder of Purus, a private content-safety browser with an on-device AI image model. Full-stack and on-device ML product work.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nicksoterportfolio.vercel.app/">
+<meta property="og:image" content="https://nicksoterportfolio.vercel.app/assets/headshot.jpg">
+<meta name="twitter:card" content="summary">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
@@ -143,25 +150,6 @@
     transform: scale(1.08);
     box-shadow: var(--shadow-card-hover);
   }
-  .typeline {
-    font-family: var(--font-mono);
-    font-size: clamp(15px, 2vw, 18px);
-    color: var(--text-dim);
-    margin-top: 24px;
-    min-height: 26px;
-  }
-  .typeline .cursor {
-    display: inline-block;
-    width: 8px;
-    height: 1em;
-    background: var(--blue);
-    margin-left: 2px;
-    vertical-align: text-bottom;
-    border-radius: 1px;
-    animation: blink 1s step-end infinite;
-  }
-  @keyframes blink { 50% { opacity: 0; } }
-
   .hero-desc {
     max-width: 560px;
     margin-top: 28px;
@@ -292,6 +280,46 @@
     text-decoration: none;
   }
   .card-link:hover { color: var(--blue-hover); text-decoration: underline; }
+
+  /* ---------- ML case study ---------- */
+  .ml-diagram {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: 18px;
+    padding: 18px;
+    overflow-x: auto;
+  }
+  .ml-diagram svg { width: 100%; min-width: 620px; height: auto; display: block; }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .metric {
+    background: var(--bg-soft);
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+  .metric-num {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--blue);
+  }
+  .metric-label { color: var(--text-dim); font-size: 13.5px; line-height: 1.45; margin-top: 4px; }
+  .points {
+    margin-top: 24px;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 700px;
+  }
+  .points li { color: var(--text-dim); font-size: 15px; line-height: 1.6; }
+  .points li strong { color: var(--text); font-weight: 600; }
 
   /* ---------- product screenshots ---------- */
   .shots {
@@ -475,8 +503,7 @@
       <h1 class="name">Nick Soter</h1>
       <img class="avatar" src="assets/headshot.jpg" alt="Nick Soter">
     </div>
-    <div class="typeline"><span id="typeline-text"></span><span class="cursor"></span></div>
-    <p class="hero-desc">I build full products end to end — from the interface down to the database. Recent work includes Social Buzz, an internal marketing operations platform used by a national brand; Purus, a family-safe iOS browser shipped under its own LLC; and Otto, an on-device voice assistant running a local LLM.</p>
+    <p class="hero-desc">I build full products end to end — from the interface down to the model. Recent work includes Purus, a private content-safety browser for iOS and Android with its own on-device AI image model; Social Buzz, an internal marketing operations platform used by a national brand; and Otto, an on-device voice assistant running a local LLM.</p>
     <p class="hero-desc">I define the product, make the design and scoping decisions, and build with AI coding tools like Claude Code.</p>
     <div class="hero-links">
       <a class="btn primary" href="mailto:nicholastsoter@gmail.com">Email me</a>
@@ -506,7 +533,7 @@
         <div>
           <div class="tl-role">Founder &amp; Developer</div>
           <div class="tl-org">Purus</div>
-          <p class="tl-body">Founded a family-safe iOS browser and directed its development solo using AI coding tools, shipping it under its own LLC — WKWebView content filtering, Cloudflare for Families integration, Supabase backend, and App Store distribution.</p>
+          <p class="tl-body">Founded a private content-safety browser and built it solo with AI coding tools, shipping it on the App Store and Google Play under its own LLC. Designed a layered, fully on-device filtering system with no accounts and no server that sees what users browse, and led the machine-learning work behind its image and video filtering: training, evaluation, CoreML/ONNX conversion and on-device deployment.</p>
         </div>
       </div>
 
@@ -531,20 +558,102 @@
       <div class="card reveal">
         <div class="card-top">
           <div class="card-title-row"><h3>Purus (patent-pending)</h3></div>
-          <span class="status live">LIVE · OWN LLC</span>
+          <span class="status live">LIVE · iOS + ANDROID · OWN LLC</span>
         </div>
-        <p class="desc">A family-safe iOS browser, built solo in three months and shipped under its own company. Layered DNS filtering blocks unwanted content directly in the browsing layer — no accounts, no VPN required.</p>
+        <p class="desc">A private content-safety browser for everyone — individuals, families and teens — shipped on the App Store and Google Play under its own company. Seven layers of protection run entirely on the phone: engine-level block rules, address checks, search filtering and safe-search locks, plus PurusAI, an on-device model that checks every image on every page before it's shown. No accounts, no server that sees your browsing, and no image ever leaves the device.</p>
         <div class="tags">
+          <span class="tag">Swift</span>
           <span class="tag">WKWebView</span>
-          <span class="tag">Cloudflare for Families</span>
-          <span class="tag">Supabase</span>
+          <span class="tag">Core ML + Vision</span>
+          <span class="tag">ONNX Runtime (Android)</span>
           <span class="tag">StoreKit 2</span>
+          <span class="tag">AdGuard Family DNS</span>
         </div>
         <a class="card-link" href="https://www.purusai.com" target="_blank" rel="noopener">purusai.com →</a>
-        <div class="shots">
-          <div class="shot-frame"><img class="shot" src="assets/purus-home.jpg" alt="Purus browser home screen with search bar" loading="lazy"></div>
-          <div class="shot-frame"><img class="shot" src="assets/purus-filter.jpg" alt="Purus filtering a search result in real time, shown blurred" loading="lazy"></div>
+        <div class="shots shots-scroll">
+          <div class="shot-frame"><img class="shot" src="assets/purus-filter.jpg" alt="Purus checking image search results on the device and blurring one it isn't confident is safe" loading="lazy"></div>
+          <div class="shot-frame"><img class="shot" src="assets/purus-how-it-works.jpg" alt="Purus onboarding: blocks harmful sites before they load, checks every image on your phone itself, never sees what you browse" loading="lazy"></div>
+          <div class="shot-frame"><img class="shot" src="assets/purus-protections.jpg" alt="How Purus protects you: known-site block list, address checks, search filter, safe search lock, YouTube Restricted Mode" loading="lazy"></div>
+          <div class="shot-frame"><img class="shot" src="assets/purus-report.jpg" alt="Purus Protection Report showing images blocked by PurusAI, active filtering rules and keyword patterns" loading="lazy"></div>
           <div class="shot-frame"><img class="shot" src="assets/purus-blocked.jpg" alt="Purus blocking a site that doesn't meet browsing standards" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top">
+          <div class="card-title-row"><h3>PurusAI — on-device image-safety model</h3></div>
+          <span class="status live">LIVE ON ANDROID · ML</span>
+        </div>
+        <p class="desc">The model behind Purus's image filter. I took an open-source image classifier and built the training, evaluation and deployment pipeline to fit Purus's own content rules, catching more of what should be blurred without blurring normal photos. Every image starts blurred and is only shown once the model verifies it as safe.</p>
+
+        <figure class="ml-diagram" aria-label="How PurusAI decides whether to show an image">
+          <svg viewBox="0 0 860 210" role="img" xmlns="http://www.w3.org/2000/svg">
+            <title>PurusAI pipeline: image or video frame, starts blurred, shared on-device backbone, safety head and revealing head, shown or stays blurred</title>
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#98989D"/></marker>
+            </defs>
+            <g font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="13" fill="#1D1D1F">
+              <rect x="4" y="70" width="140" height="70" rx="14" fill="#F5F5F7"/>
+              <text x="74" y="100" text-anchor="middle" font-weight="600">Image or</text>
+              <text x="74" y="118" text-anchor="middle" font-weight="600">video frame</text>
+
+              <rect x="176" y="70" width="128" height="70" rx="14" fill="#F5F5F7"/>
+              <text x="240" y="100" text-anchor="middle" font-weight="600">Starts blurred</text>
+              <text x="240" y="118" text-anchor="middle" fill="#6E6E73" font-size="12">fail-safe default</text>
+
+              <rect x="336" y="60" width="160" height="90" rx="14" fill="#E8F1FD"/>
+              <text x="416" y="92" text-anchor="middle" font-weight="600" fill="#0071E3">On-device model</text>
+              <text x="416" y="110" text-anchor="middle" fill="#6E6E73" font-size="12">SwiftFormer backbone</text>
+              <text x="416" y="127" text-anchor="middle" fill="#6E6E73" font-size="12">Core ML · ONNX</text>
+
+              <rect x="530" y="22" width="150" height="62" rx="14" fill="#F5F5F7"/>
+              <text x="605" y="49" text-anchor="middle" font-weight="600">Safety head</text>
+              <text x="605" y="67" text-anchor="middle" fill="#6E6E73" font-size="12">explicit · gore</text>
+
+              <rect x="530" y="126" width="150" height="62" rx="14" fill="#F5F5F7"/>
+              <text x="605" y="153" text-anchor="middle" font-weight="600">Revealing head</text>
+              <text x="605" y="171" text-anchor="middle" fill="#6E6E73" font-size="12">trained by me</text>
+
+              <rect x="712" y="22" width="144" height="62" rx="14" fill="#E7F7EE"/>
+              <text x="784" y="49" text-anchor="middle" font-weight="600" fill="#1E874B">Verified safe</text>
+              <text x="784" y="67" text-anchor="middle" fill="#6E6E73" font-size="12">unblurred</text>
+
+              <rect x="712" y="126" width="144" height="62" rx="14" fill="#FDF1E0"/>
+              <text x="784" y="153" text-anchor="middle" font-weight="600" fill="#B3691B">Not confident</text>
+              <text x="784" y="171" text-anchor="middle" fill="#6E6E73" font-size="12">stays blurred</text>
+            </g>
+            <g stroke="#98989D" stroke-width="1.6" fill="none" marker-end="url(#arr)">
+              <path d="M144 105 H172"/>
+              <path d="M304 105 H332"/>
+              <path d="M496 92 C512 92 512 53 526 53"/>
+              <path d="M496 118 C512 118 512 157 526 157"/>
+              <path d="M680 53 H708"/>
+              <path d="M680 157 H708"/>
+              <path d="M680 70 C696 90 696 130 708 145"/>
+            </g>
+          </svg>
+        </figure>
+
+        <div class="metrics">
+          <div class="metric"><div class="metric-num">2×</div><div class="metric-label">more revealing images caught on a held-out test set (33% → 65%)</div></div>
+          <div class="metric"><div class="metric-num">&lt;1%</div><div class="metric-label">of normal photos wrongly blurred by the new head</div></div>
+          <div class="metric"><div class="metric-num">66 → 11</div><div class="metric-label">false scenes per hour on held-out workout videos, after data fixes</div></div>
+        </div>
+
+        <ul class="points">
+          <li><strong>New classifier head.</strong> Added a "revealing content" output so Purus follows a modesty rule: modest swimwear, sports bras and fitness wear are fine, bikinis and lingerie are blurred. Trained it on a frozen backbone using licensed Open Images V7 data, with splits grouped by photographer and video so the test set never leaks into training, and with hard negatives like competition swimwear, wrestling and yoga.</li>
+          <li><strong>Shipped without breaking what worked.</strong> Grafted the new head into the existing quantized Core ML model byte-for-byte, so the original safety outputs stayed identical, then converted it to ONNX and shipped it on Android.</li>
+          <li><strong>Automated video evaluation.</strong> Built a harness that plays video playlists through the app's live video filter in an iOS simulator, records what the model flags (scores only; no one views the frames), and measures false blocks per hour on videos the model has never seen.</li>
+          <li><strong>Honest model selection.</strong> Tested other open models as an on-device second opinion. For example, I converted Google's SigLIP 2 vision encoder to a 46 MB 4-bit Core ML model that matches the original at 0.999 cosine similarity, then held it back because it didn't cut enough whole-scene false blocks yet.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">PyTorch</span>
+          <span class="tag">Core ML Tools</span>
+          <span class="tag">ONNX</span>
+          <span class="tag">Vision framework</span>
+          <span class="tag">Hugging Face</span>
+          <span class="tag">Quantization</span>
+          <span class="tag">Evaluation harness</span>
         </div>
       </div>
 
@@ -639,7 +748,11 @@
       </div>
       <div class="stack-item">
         <h3>iOS</h3>
-        <p>Swift, SwiftUI, Speech / AVFoundation, MLX Swift</p>
+        <p>Swift, SwiftUI, WKWebView, Core ML + Vision, Speech / AVFoundation, MLX Swift</p>
+      </div>
+      <div class="stack-item">
+        <h3>Machine learning</h3>
+        <p>PyTorch, Core ML Tools, ONNX Runtime, Hugging Face, quantization, model evaluation</p>
       </div>
       <div class="stack-item">
         <h3>Backend</h3>
@@ -647,7 +760,7 @@
       </div>
       <div class="stack-item">
         <h3>AI</h3>
-        <p>OpenAI integration, on-device LLM inference</p>
+        <p>OpenAI integration, on-device LLM inference, on-device vision models</p>
       </div>
       <div class="stack-item">
         <h3>Tools</h3>
@@ -692,38 +805,6 @@
 </footer>
 
 <script>
-  // typewriter rotating roles
-  const roles = [
-    "AI product builder",
-    "directs AI coding tools",
-    "builds on-device AI",
-    "React · Swift · Supabase"
-  ];
-  const el = document.getElementById('typeline-text');
-  let ri = 0, ci = 0, deleting = false;
-
-  function tick() {
-    const current = roles[ri];
-    if (!deleting) {
-      ci++;
-      el.textContent = current.slice(0, ci);
-      if (ci === current.length) {
-        deleting = true;
-        setTimeout(tick, 1400);
-        return;
-      }
-    } else {
-      ci--;
-      el.textContent = current.slice(0, ci);
-      if (ci === 0) {
-        deleting = false;
-        ri = (ri + 1) % roles.length;
-      }
-    }
-    setTimeout(tick, deleting ? 35 : 55);
-  }
-  tick();
-
   // scroll reveal
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
